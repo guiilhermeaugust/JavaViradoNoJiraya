@@ -1,0 +1,22 @@
+package maratonajava.java.javacore.ZZKjunit.dominio;
+
+import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+
+import static org.junit.Assert.*;
+
+public class DeveloperTest {
+
+    @Test
+    public void instanceOf_ExecutesChildClassMethod_WhenObjectIsOfChildType() {
+        Employee employeeDeveloper = new Developer("1", "Java");
+        if (employeeDeveloper instanceof Developer){
+            Developer developer = (Developer) employeeDeveloper;
+            assertEquals("Java", developer.getMainLanguage());
+        }
+
+        if (employeeDeveloper instanceof Developer developer){
+            Assertions.assertEquals("Java", developer.getMainLanguage());
+        }
+    }
+}
